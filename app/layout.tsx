@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
@@ -83,8 +84,9 @@ export default function RootLayout({
       >
         <div className="flex min-h-dvh flex-col">
           <SiteHeader />
-          <main className="flex-1 overflow-hidden mt-10">{children}</main>
+          <main className="flex-1 overflow-hidden mt-10 pb-24 lg:pb-0">{children}</main>
           <SiteFooter />
+          <MobileBottomNav />
         </div>
       </body>
     </html>

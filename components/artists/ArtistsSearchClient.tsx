@@ -13,8 +13,7 @@ import Image from "next/image";
 import ArtistCard from "./Card";
 import Select from "../common/Select";
 import NotFoundSearch from "../common/NotFoundSearch";
-import { Input, Select as UiKitSelect } from "@dgshahr/ui-kit";
-import CustomSelect from "../common/CustomSelect";
+import { Input } from "@dgshahr/ui-kit";
 
 type CategoryTitle = (typeof artistCategories)[number]["title"];
 
