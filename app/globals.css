@@ -35,45 +35,40 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-secondary-black: #0e0e0e;
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-meem);
   --shadow-card: 0 0 50px rgb(var(--dgs-color-primary-500) / 0.2);
+}
+
+@utility bg-radial-primary {
+  background-image: radial-gradient(
+    circle,
+    var(--primary-500) 0%,
+    transparent 70%
+  );
+}
+
+@layer base {
+  /* والد مستقیم input در حالت focus (div، label یا wrapper کامپوننت) */
+  div:has(> input) {
+    @apply bg-secondary-black! hover:border-error-500! hover:ring-zinc-900! has-focus:ring-zinc-900!;
+  }
+  input {
+    @apply text-zinc-100!;
+  }
+
+  div:has(> textarea) {
+    @apply bg-secondary-black! hover:border-error-500! hover:ring-zinc-900! has-focus:ring-zinc-900!;
+  }
+  textarea {
+    @apply text-zinc-100!;
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family:
-    var(--font-sans),
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    "Noto Sans",
-    "Liberation Sans",
-    sans-serif;
 }
 
 a {
   color: inherit;
-}
-
-.ss02 {
-  -moz-font-feature-settings: "ss02";
-  -webkit-font-feature-settings: "ss02";
-  font-feature-settings: "ss02";
-}
-
-.font-settings {
-  -moz-font-feature-settings: "ss02";
-  -webkit-font-feature-settings: "ss02";
-  font-feature-settings: "ss02";
-}
-
-.ss03 {
-  -moz-font-feature-settings: "ss01";
-  -webkit-font-feature-settings: "ss01";
-  font-feature-settings: "ss01";
 }

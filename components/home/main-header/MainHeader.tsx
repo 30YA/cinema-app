@@ -1,6 +1,5 @@
 import { Button } from "@dgshahr/ui-kit";
 import { ChevronLeft } from "lucide-react";
-import React from "react";
 
 const MainHeader = () => {
   return (

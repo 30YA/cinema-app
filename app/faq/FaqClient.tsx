@@ -1,41 +1,34 @@
 "use client";
 
-import { useState } from "react";
 import { faqMock } from "@/lib/mock/faq";
+import { AccordionGroup, AccordionItem } from "@dgshahr/ui-kit";
 
 export function FaqClient() {
-  const [openId, setOpenId] = useState<string | null>(faqMock[0]?.id ?? null);
-
   return (
-    <div className="space-y-3">
-      {faqMock.map((item) => {
-        const open = item.id === openId;
-        return (
-          <div
+    <div className="flex relative flex-col justify-center items-center gap-10 pb-28">
+      <h3 className="font-h1-regular text-4xl">سوالات متداول</h3>
+      <AccordionGroup className="gap-4" defaultActiveKey={"f1"}>
+        {faqMock.map((item) => (
+          <AccordionItem
             key={item.id}
-            className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/40"
+            accordionKey={item.id}
+            className="bg-secondary-black! rounded-lg border border-zinc-700 [&>div:nth-child(3)]:bg-transparent"
+            titleClassName="text-error-500! text-right!"
+            contentClassName="text-zinc-100!"
+            title={item.question}
           >
-            <button
-              type="button"
-              onClick={() => setOpenId(open ? null : item.id)}
-              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-right"
-            >
-              <span className="text-sm font-semibold text-zinc-100">
-                {item.question}
-              </span>
-              <span className="text-lg text-zinc-500">
-                {open ? "−" : "+"}
-              </span>
-            </button>
-            {open && (
-              <div className="border-t border-zinc-800 px-4 py-3 text-sm leading-8 text-zinc-300">
-                {item.answer}
-              </div>
-            )}
-          </div>
-        );
-      })}
+            {item.answer}
+          </AccordionItem>
+        ))}
+      </AccordionGroup>
+      <div
+        className="w-170 h-170 rounded-full absolute opacity-20 -bottom-44 -right-96 -z-1
+        bg-radial-primary"
+      />
+      <div
+        className="w-170 h-170 rounded-full absolute opacity-20 bottom-24 -left-96 -z-1
+        bg-radial-primary"
+      />
     </div>
   );
 }
-

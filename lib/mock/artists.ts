@@ -1,12 +1,19 @@
 export type Gender = "زن" | "مرد" | "سایر";
 
 export type ArtistCategory =
-  | "بازیگر"
-  | "کارگردان"
-  | "فیلم‌بردار"
-  | "تدوین‌گر"
+  | "بازیگری"
+  | "کارگردانی"
+  | "تصویر بردار"
   | "صدابردار"
-  | "طراح صحنه";
+  | "صحنه و لباس"
+  | "گریم"
+  | "مجریگری"
+  | "خوانندگی"
+  | "دوبلوری"
+  | "خبرنگاری"
+  | "تهیه کنندگی"
+  | "هنرجو"
+  | "پشتیبانی";
 
 export type ArtistWork = {
   id: string;
@@ -26,20 +33,32 @@ export type Artist = {
   videoWorks: ArtistWork[];
 };
 
-export const artistCategories: ArtistCategory[] = [
-  "بازیگر",
-  "کارگردان",
-  "فیلم‌بردار",
-  "تدوین‌گر",
-  "صدابردار",
-  "طراح صحنه",
+export interface CategoryItem {
+  title: string;
+  image: string;
+}
+
+export const artistCategories: CategoryItem[] = [
+  { title: "هنرجو", image: "./cat-1.svg" },
+  { title: "مجریگری", image: "./cat-2.svg" },
+  { title: "گریم", image: "./cat-3.svg" },
+  { title: "کارگردانی", image: "./cat-4.svg" },
+  { title: "صدابردار", image: "./cat-5.svg" },
+  { title: "صحنه و لباس", image: "./cat-6.svg" },
+  { title: "دوبلوری", image: "./cat-7.svg" },
+  { title: "خوانندگی", image: "./cat-8.svg" },
+  { title: "خبرنگاری", image: "./cat-9.svg" },
+  { title: "تهیه کنندگی", image: "./cat-10.svg" },
+  { title: "تصویر برداری", image: "./cat-11.svg" },
+  { title: "پشتیبانی", image: "./cat-12.svg" },
+  { title: "بازیگری", image: "./cat-13.svg" },
 ];
 
 export const artistsMock: Artist[] = [
   {
     id: "a1",
     fullName: "مهسا رضایی",
-    category: "بازیگر",
+    category: "بازیگری",
     gender: "زن",
     city: "تهران",
     about:
@@ -59,7 +78,7 @@ export const artistsMock: Artist[] = [
   {
     id: "a2",
     fullName: "آرمان کاظمی",
-    category: "کارگردان",
+    category: "کارگردانی",
     gender: "مرد",
     city: "اصفهان",
     about:
@@ -77,7 +96,7 @@ export const artistsMock: Artist[] = [
   {
     id: "a3",
     fullName: "نیما شریفی",
-    category: "فیلم‌بردار",
+    category: "تصویر بردار",
     gender: "مرد",
     city: "شیراز",
     about:
@@ -95,7 +114,7 @@ export const artistsMock: Artist[] = [
   {
     id: "a4",
     fullName: "لیلا صادقی",
-    category: "تدوین‌گر",
+    category: "تهیه کنندگی",
     gender: "زن",
     city: "مشهد",
     about:
@@ -131,7 +150,7 @@ export const artistsMock: Artist[] = [
   {
     id: "a6",
     fullName: "کیان موسوی",
-    category: "طراح صحنه",
+    category: "خبرنگاری",
     gender: "مرد",
     city: "تبریز",
     about:
@@ -150,4 +169,3 @@ export const artistsMock: Artist[] = [
 ];
 
 export const citiesMock = Array.from(new Set(artistsMock.map((a) => a.city)));
-

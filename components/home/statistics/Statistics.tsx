@@ -70,11 +70,11 @@ const StatisticsSection = () => {
 
       <div
         className="w-170 h-170 rounded-full absolute opacity-20 -top-44 -right-96 -z-1
-        bg-[radial-gradient(circle,var(--primary-500)_0%,transparent_70%)]"
+        bg-radial-primary"
       />
       <div
         className="w-170 h-170 rounded-full absolute opacity-20 -top-100 -left-110 -z-1
-        bg-[radial-gradient(circle,var(--primary-500)_0%,transparent_70%)]"
+        bg-radial-primary"
       />
     </div>
   );

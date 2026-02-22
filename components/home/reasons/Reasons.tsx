@@ -31,7 +31,7 @@ const Reasons = () => {
         {reasonsCardItems.map((item) => (
           <div
             key={item.id}
-            className="w-73 min-h-109 flex flex-col justify-between items-center gap-8 border border-error-500/30 shadow-card rounded-4xl p-8"
+            className="w-73 min-h-109 flex bg-secondary-black flex-col justify-between items-center gap-8 border border-error-500/30 shadow-card rounded-4xl p-8"
           >
             <Image src={item.image} alt={item.title} width={216} height={160} />
             <h5 className="font-h3-bold h-7.5">{item.title}</h5>
