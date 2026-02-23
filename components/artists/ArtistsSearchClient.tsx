@@ -7,18 +7,19 @@ import {
   citiesMock,
   type Gender,
 } from "@/lib/mock/artists";
-import { MoveLeft, Search, X } from "lucide-react";
+import { ChevronDown, MoveLeft, Search, X } from "lucide-react";
 import { splitPattern } from "@/lib/utils/split-pattern";
 import Image from "next/image";
 import ArtistCard from "./Card";
-import Select from "../common/Select";
 import NotFoundSearch from "../common/NotFoundSearch";
-import { Input } from "@dgshahr/ui-kit";
+import { Chip, Input, Select as UiKitSelect } from "@dgshahr/ui-kit";
+import { chevronCn } from "@/lib/utils/chevronCn";
+import { isMobile } from "react-device-detect";
 
 type CategoryTitle = (typeof artistCategories)[number]["title"];
 
 type Filters = {
-  category: CategoryTitle | "همه";
+  category: CategoryTitle[];
   gender: Gender | "همه";
   city: string | "همه";
 };
@@ -27,14 +28,14 @@ const genders: Array<Filters["gender"]> = ["همه", "زن", "مرد", "سایر
 export function ArtistsSearchClient() {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<Filters>({
-    category: "همه",
+    category: [],
     gender: "همه",
     city: "همه",
   });
 
   const hasSearchOrFilters =
     query.trim().length > 0 ||
-    filters.category !== "همه" ||
+    filters.category.length > 0 ||
     filters.gender !== "همه" ||
     filters.city !== "همه";
 
@@ -43,7 +44,10 @@ export function ArtistsSearchClient() {
 
     return artistsMock
       .filter((a) => {
-        if (filters.category !== "همه" && a.category !== filters.category)
+        if (
+          filters.category.length > 0 &&
+          !filters.category.includes(a.category)
+        )
           return false;
         if (filters.gender !== "همه" && a.gender !== filters.gender)
           return false;
@@ -58,7 +62,7 @@ export function ArtistsSearchClient() {
   }, [query, filters]);
 
   const categoryOptions = useMemo(
-    () => ["همه", ...artistCategories.map((c) => c.title)],
+    () => artistCategories.map((c) => c.title as CategoryTitle),
     [],
   );
   const cityOptions = useMemo(() => ["همه", ...citiesMock], []);
@@ -92,36 +96,79 @@ export function ArtistsSearchClient() {
           />
         </div>
         {hasSearchOrFilters && (
-          <div className="mt-5 grid grid-cols-3 gap-3">
-            <Select
-              label="دسته‌بندی"
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <UiKitSelect<CategoryTitle>
               value={filters.category}
-              onChange={(v) =>
+              searchable={false}
+              mode="multiple"
+              popoverPosition="bottom-left"
+              onChange={(value) =>
                 setFilters((p) => ({
                   ...p,
-                  category: v,
+                  category: value,
                 }))
               }
-              options={categoryOptions}
+              options={categoryOptions.map((o) => ({
+                value: o,
+                label: o,
+              }))}
+              customInput={(isOpen) => (
+                <Chip
+                  label="دسته‌بندی"
+                  badgeNumber={filters.category.length || undefined}
+                  size={isMobile ? "small" : "large"}
+                  filled={isOpen || filters.category.length > 0}
+                  leftIcon={
+                    <ChevronDown size={25} className={chevronCn(isOpen)} />
+                  }
+                />
+              )}
             />
-            <Select
-              label="جنسیت"
+            <UiKitSelect
               value={filters.gender}
-              onChange={(v) =>
-                setFilters((p) => ({ ...p, gender: v as Filters["gender"] }))
-              }
-              options={genders}
-            />
-            <Select
-              label="شهر"
-              value={filters.city}
-              onChange={(v) =>
+              searchable={false}
+              popoverPosition="bottom-center"
+              onChange={(value) =>
                 setFilters((p) => ({
                   ...p,
-                  city: v,
+                  gender: value as Filters["gender"],
                 }))
               }
-              options={cityOptions}
+              options={genders.map((o) => ({
+                value: o,
+                label: o,
+              }))}
+              customInput={(isOpen) => (
+                <Chip
+                  label={filters.gender === "همه" ? "جنسیت" : filters.gender}
+                  size={isMobile ? "small" : "large"}
+                  filled={isOpen || filters.gender !== "همه"}
+                  leftIcon={<ChevronDown className={chevronCn(isOpen)} />}
+                />
+              )}
+            />
+            <UiKitSelect
+              value={filters.city}
+              popoverPosition="bottom-right"
+              searchable={false}
+              onChange={(value) =>
+                setFilters((p) => ({
+                  ...p,
+                  city: value as Filters["city"],
+                }))
+              }
+              options={cityOptions.map((o) => ({
+                value: o,
+                label: o,
+              }))}
+              customInput={(isOpen) => (
+                <Chip
+                  label={filters.city === "همه" ? "شهر" : filters.city}
+                  size={isMobile ? "small" : "large"}
+                  filled={isOpen || filters.city !== "همه"}
+                  leftIcon={<ChevronDown className={chevronCn(isOpen)} />}
+                />
+              )}
             />
           </div>
         )}
@@ -136,7 +183,7 @@ export function ArtistsSearchClient() {
                   onClick={() => {
                     setFilters((p) => ({
                       ...p,
-                      category: item.title,
+                      category: [item.title],
                     }));
                   }}
                   className="md:w-60 overflow-hidden w-36 h-20 relative px-4 pb-6 md:pb-0 md:pt-3 bg-zinc-900 rounded-2xl flex items-center gap-4 md:gap-0 md:justify-between border border-transparent hover:border-red-900 cursor-pointer"
