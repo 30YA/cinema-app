@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@dgshahr/ui-kit";
 import {
   ChevronLeft,
   Headphones,
@@ -13,6 +12,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Button from "../common/Button";
 
 const navItems = [
   { href: "/", label: "خانه" },

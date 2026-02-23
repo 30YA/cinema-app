@@ -1,6 +1,6 @@
 import { supportItems } from "@/lib/mock/support";
-import Button from "@dgshahr/ui-kit/Button";
 import Image from "next/image";
+import Button from "../common/Button";
 
 const SupportCenter = () => {
   return (

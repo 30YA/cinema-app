@@ -1,4 +1,4 @@
-import { Button } from "@dgshahr/ui-kit";
+import Button from "@/components/common/Button";
 import { ChevronLeft } from "lucide-react";
 
 const MainHeader = () => {

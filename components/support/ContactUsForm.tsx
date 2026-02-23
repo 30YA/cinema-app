@@ -1,6 +1,7 @@
 "use client";
-import { Button, Input, Textarea } from "@dgshahr/ui-kit";
+import { Input, Textarea } from "@dgshahr/ui-kit";
 import { ChevronLeft } from "lucide-react";
+import Button from "../common/Button";
 
 const ContactUsForm = () => {
   return (

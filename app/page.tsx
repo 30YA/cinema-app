@@ -7,8 +7,6 @@ import Reasons from "@/components/home/reasons/Reasons";
 import Statistics from "@/components/home/statistics/Statistics";
 
 export default function Home() {
-  // const heroFaq = faqMock.slice(0, 3);
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 space-y-32">
       <MainHeader />

@@ -11,9 +11,11 @@
   "dependencies": {
     "@dgshahr/dg-theme-tailwind-plugin": "^1.1.0",
     "@dgshahr/ui-kit": "^1.9.7",
+    "clsx": "^2.1.1",
     "lucide-react": "^0.574.0",
     "next": "16.1.6",
     "react": "19.2.3",
+    "react-device-detect": "^2.2.3",
     "react-dom": "19.2.3",
     "swiper": "^12.1.1"
   },

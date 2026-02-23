@@ -1,4 +1,4 @@
-import { Button } from "@dgshahr/ui-kit";
+import Button from "@/components/common/Button";
 import { ChevronLeft } from "lucide-react";
 
 const statisticsItems = [
@@ -43,7 +43,7 @@ const statisticsItems = [
 const StatisticsSection = () => {
   return (
     <div className="flex relative flex-col md:flex-row gap-10 justify-between items-center">
-      <div className="flex flex-1 flex-col gap-8 text-gray-100">
+      <div className="flex flex-1 flex-col gap-8 text-zinc-100">
         <h5 className="font-h1-bold text-[32px]">
           شفاف، قابل‌اعتماد، قابل‌پیگیری
         </h5>
