@@ -4,6 +4,7 @@ import "./globals.css";
 import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import LoginDrawer from "@/components/login/LoginDrawer";
 
 export const metadata: Metadata = {
   title: "آرشیو هنرمندان سینما",
@@ -87,6 +88,7 @@ export default function RootLayout({
           <main className="flex-1 overflow-hidden mt-10 pb-24 lg:pb-0">{children}</main>
           <SiteFooter />
           <MobileBottomNav />
+          <LoginDrawer />
         </div>
       </body>
     </html>

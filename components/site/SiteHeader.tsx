@@ -10,9 +10,10 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Button from "../common/Button";
+import useLoginDrawerStore from "@/lib/stores/useLoginDrawerStore";
 
 const navItems = [
   { href: "/", label: "خانه" },
@@ -35,8 +36,8 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { open: openLoginDrawer } = useLoginDrawerStore();
 
   useEffect(() => {
     if (sidebarOpen) {
@@ -90,7 +91,7 @@ export function SiteHeader() {
 
           <div className="flex min-w-0 flex-1 items-center justify-end">
             <Button
-              onClick={() => router.push("/profile")}
+              onClick={openLoginDrawer}
               size="small"
               rightIcon={<UserRound size={20} />}
               className="rounded-full! hidden! md:flex!"
